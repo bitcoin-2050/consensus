@@ -1,0 +1,61 @@
+[package]
+name = "bitcoin2050-consensus"
+version = "1.0.0"
+description = "Is this Bitcoin block header valid? Every header rule, the difficulty, the subsidy, on every network."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-or-later"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/consensus"
+readme = "README.md"
+keywords = ["bitcoin", "consensus", "difficulty", "header", "blockchain"]
+categories = ["cryptography::cryptocurrencies"]
+include = ["/src/**", "/RULES.md", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+[dependencies]
+# Block headers, transactions and their hashes.
+bitcoin2050-primitives = "1.0.0"
+
+[dev-dependencies]
+# A second implementation of the compact form, the retarget and the hashes, to compare with.
+bitcoin = "0.32"
+# Generated numbers and chains.
+proptest = "1"
+# Reads the chain of `tests/worked_chain.rs`.
+serde_json = "1"
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1

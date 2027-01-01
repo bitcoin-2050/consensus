@@ -1,5 +1,7 @@
 # bitcoin2050-consensus
 
+[![tests](https://github.com/bitcoin-2050/consensus/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/consensus/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-consensus)](https://crates.io/crates/bitcoin2050-consensus) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-consensus)](https://docs.rs/bitcoin2050-consensus) [![license](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](https://github.com/bitcoin-2050/consensus/blob/main/LICENSE)
+
 ![bitcoin2050-consensus checks a Bitcoin block header against every rule of the network, and says which one it breaks.](https://bitcoin2050.org/pictures/consensus/cover.svg)
 
 Is this Bitcoin block header valid? This crate checks it against every rule of the network, and says in words which one it breaks.
